@@ -13,6 +13,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
+      - run: echo 'android { compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 } }' >> src/app/build.gradle.kts
       - run: gradle -p src :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
